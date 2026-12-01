@@ -11,6 +11,24 @@ module Tiki
         let(:subject) { Publisher.new }
         let(:mock_queue) { Torch::AwsQueue.new('x', 'y', 'z').tap { |q| allow(q).to receive(:send_message).and_return(true) } }
 
+        describe '#build_queue_name' do
+          let(:event) { Message.new(payload, props, 'yaml') }
+
+          around do |example|
+            deprecated = Warning[:deprecated]
+            Warning[:deprecated] = true
+            example.run
+          ensure
+            Warning[:deprecated] = deprecated
+          end
+
+          it 'builds the queue name without a frozen string literal warning' do
+            queue_name = nil
+            expect { queue_name, = subject.send(:build_queue_name, topic_name, event) }.not_to output.to_stderr
+            expect(queue_name).to eq full_topic_name
+          end
+        end
+
         describe '#publish' do
           context 'yaml with prefix serialization' do
             let(:event) { Message.new(payload, props, 'yaml') }

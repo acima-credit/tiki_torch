@@ -10,6 +10,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
     with:
       registry-url: "https://rubygems.pkg.github.com/acima-credit"
       use-github-token-as-bearer-token: true

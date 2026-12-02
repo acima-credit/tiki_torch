@@ -18,7 +18,7 @@ module Tiki
 
           days = time
 
-          str = ''
+          str = +''
           str << "#{days}d " if days > 0
           str << "#{hours}h " if hours > 0
           str << "#{mins}m " if mins > 0

@@ -32,7 +32,7 @@ module Tiki
         def build_queue_name(name, event)
           properties = event.properties.dup
           channel  = properties.delete(:channel) || Torch.config.channel
-          new_name = ''
+          new_name = +''
           prefix   = properties.delete(:prefix) || Torch.config.prefix
           new_name << "#{prefix}-" unless name.start_with? prefix
           new_name << name
